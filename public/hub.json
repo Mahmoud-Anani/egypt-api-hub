@@ -1,0 +1,88 @@
+{
+  "apis": [
+    {
+      "name": "Paymob",
+      "category": "Payments",
+      "type": "Private",
+      "description": "Leading Egyptian payment gateway supporting cards, wallets, and installments.",
+      "website": "https://paymob.com"
+    },
+    {
+      "name": "Fawry",
+      "category": "Payments",
+      "type": "Private",
+      "description": "Electronic payment network for bills, mobile recharge, and online purchases.",
+      "website": "https://fawry.com"
+    },
+    {
+      "name": "Vodafone Cash",
+      "category": "Payments",
+      "type": "Private",
+      "description": "Mobile wallet API for sending, receiving, and paying with Vodafone Cash.",
+      "website": "https://web.vodafone.com.eg/en/vfcash"
+    },
+    {
+      "name": "InstaPay",
+      "category": "Payments",
+      "type": "Government",
+      "description": "Central Bank of Egypt instant payments network between local banks.",
+      "website": "https://www.instapay.eg"
+    },
+    {
+      "name": "Egypt Post Tracking",
+      "category": "Logistics",
+      "type": "Government",
+      "description": "Track Egypt Post shipments and parcels across the country.",
+      "website": "https://www.egyptpost.gov.eg"
+    },
+    {
+      "name": "Bosta",
+      "category": "Logistics",
+      "type": "Private",
+      "description": "Last-mile delivery API for e-commerce shipments in Egypt.",
+      "website": "https://bosta.co"
+    },
+    {
+      "name": "WE Telecom",
+      "category": "Telecom",
+      "type": "Private",
+      "description": "Telecom Egypt APIs for SMS, recharge, and connectivity services.",
+      "website": "https://we.eg"
+    },
+    {
+      "name": "Etisalat Misr",
+      "category": "Telecom",
+      "type": "Private",
+      "description": "SMS gateway and mobile services API for Etisalat Egypt subscribers.",
+      "website": "https://www.etisalat.eg"
+    },
+    {
+      "name": "Digital Egypt",
+      "category": "Government",
+      "type": "Government",
+      "description": "Unified portal for Egyptian government digital services and citizen data.",
+      "website": "https://digital.gov.eg"
+    },
+    {
+      "name": "CAPMAS Open Data",
+      "category": "Data",
+      "type": "Government",
+      "description": "Central Agency for Public Mobilization and Statistics open datasets.",
+      "website": "https://www.capmas.gov.eg"
+    },
+    {
+      "name": "Yalla Super App",
+      "category": "Maps",
+      "type": "Private",
+      "description": "Egyptian maps and location services with local POIs.",
+      "website": "https://yalla.com.eg"
+    },
+    {
+      "name": "Egyptian Exchange (EGX)",
+      "category": "Finance",
+      "type": "Government",
+      "description": "Stock market data and indices for the Egyptian Exchange.",
+      "website": "https://www.egx.com.eg"
+    }
+  ]
+}
