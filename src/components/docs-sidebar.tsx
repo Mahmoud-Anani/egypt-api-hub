@@ -14,10 +14,22 @@ export function DocsSidebar() {
           <h4 className="px-2 mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t("sidebar.overview")}
           </h4>
-          <Link to="/docs" className="block px-2 py-1.5 rounded hover:bg-accent" activeProps={{ className: "block px-2 py-1.5 rounded bg-accent text-foreground font-medium" }}>
+          <Link
+            to="/docs"
+            className="block px-2 py-1.5 rounded hover:bg-accent"
+            activeProps={{
+              className: "block px-2 py-1.5 rounded bg-accent text-foreground font-medium",
+            }}
+          >
             {t("docs.title")}
           </Link>
-          <Link to="/docs/apis" className="block px-2 py-1.5 rounded hover:bg-accent" activeProps={{ className: "block px-2 py-1.5 rounded bg-accent text-foreground font-medium" }}>
+          <Link
+            to="/docs/apis"
+            className="block px-2 py-1.5 rounded hover:bg-accent"
+            activeProps={{
+              className: "block px-2 py-1.5 rounded bg-accent text-foreground font-medium",
+            }}
+          >
             {t("sidebar.allApis")}
           </Link>
         </div>
@@ -25,13 +37,15 @@ export function DocsSidebar() {
           <h4 className="px-2 mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             {t("sidebar.categories")}
           </h4>
-          {cats.map(c => (
+          {cats.map((c) => (
             <Link
               key={c.name}
               to="/docs/categories/$category"
               params={{ category: slug(c.name) }}
               className="block px-2 py-1.5 rounded hover:bg-accent text-muted-foreground hover:text-foreground"
-              activeProps={{ className: "block px-2 py-1.5 rounded bg-accent text-foreground font-medium" }}
+              activeProps={{
+                className: "block px-2 py-1.5 rounded bg-accent text-foreground font-medium",
+              }}
             >
               {c.name} <span className="text-xs opacity-60">({c.items.length})</span>
             </Link>

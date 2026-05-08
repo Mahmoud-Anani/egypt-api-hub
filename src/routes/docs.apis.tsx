@@ -26,10 +26,11 @@ function ApisPage() {
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return apis;
-    return apis.filter(a =>
-      a.name.toLowerCase().includes(s) ||
-      a.category.toLowerCase().includes(s) ||
-      a.description.toLowerCase().includes(s)
+    return apis.filter(
+      (a) =>
+        a.name.toLowerCase().includes(s) ||
+        a.category.toLowerCase().includes(s) ||
+        a.description.toLowerCase().includes(s),
     );
   }, [apis, q]);
 
@@ -40,7 +41,7 @@ function ApisPage() {
         <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
         <Input
           value={q}
-          onChange={e => setQ(e.target.value)}
+          onChange={(e) => setQ(e.target.value)}
           placeholder={t("search.placeholder")}
           className="ps-10"
         />
@@ -56,7 +57,9 @@ function ApisPage() {
         <p className="mt-12 text-center text-muted-foreground">{t("apis.empty")}</p>
       ) : (
         <div className="mt-8 grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
-          {filtered.map((a, i) => <ApiCard key={a.name} api={a} index={i} />)}
+          {filtered.map((a, i) => (
+            <ApiCard key={a.name} api={a} index={i} />
+          ))}
         </div>
       )}
     </div>

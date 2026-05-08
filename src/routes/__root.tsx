@@ -13,6 +13,7 @@ import { I18nProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/lib/theme";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { SearchDialog, useSearchShortcut } from "@/components/search-dialog";
 
 function NotFoundComponent() {
   return (
@@ -46,12 +47,18 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <p className="mt-2 text-sm text-muted-foreground">Something went wrong.</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
-            onClick={() => { router.invalidate(); reset(); }}
+            onClick={() => {
+              router.invalidate();
+              reset();
+            }}
             className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"
           >
             Try again
           </button>
-          <a href="/" className="rounded-md border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-accent">
+          <a
+            href="/"
+            className="rounded-md border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-accent"
+          >
             Go home
           </a>
         </div>
@@ -66,7 +73,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Egyptian Public APIs Hub — Discover Egyptian APIs" },
-      { name: "description", content: "A curated open hub of public and private APIs from Egypt — payments, telecom, government, logistics and more." },
+      {
+        name: "description",
+        content:
+          "A curated open hub of public and private APIs from Egypt — payments, telecom, government, logistics and more.",
+      },
       { property: "og:title", content: "Egyptian Public APIs Hub" },
       { property: "og:description", content: "Discover Egyptian APIs — built for developers." },
       { property: "og:type", content: "website" },
@@ -96,6 +107,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const { open, setOpen } = useSearchShortcut();
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
@@ -107,6 +119,7 @@ function RootComponent() {
             </main>
             <Footer />
           </div>
+          <SearchDialog open={open} onOpenChange={setOpen} />
         </I18nProvider>
       </ThemeProvider>
     </QueryClientProvider>

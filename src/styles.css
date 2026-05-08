@@ -57,8 +57,17 @@
   --sand: oklch(0.93 0.04 80);
   --nile: oklch(0.55 0.12 200);
 
-  --gradient-hero: linear-gradient(135deg, oklch(0.55 0.22 27) 0%, oklch(0.45 0.18 25) 50%, oklch(0.18 0.02 20) 100%);
-  --gradient-radial: radial-gradient(circle at 30% 20%, oklch(0.55 0.22 27 / 0.15), transparent 60%);
+  --gradient-hero: linear-gradient(
+    135deg,
+    oklch(0.55 0.22 27) 0%,
+    oklch(0.45 0.18 25) 50%,
+    oklch(0.18 0.02 20) 100%
+  );
+  --gradient-radial: radial-gradient(
+    circle at 30% 20%,
+    oklch(0.55 0.22 27 / 0.15),
+    transparent 60%
+  );
   --shadow-elegant: 0 10px 40px -10px oklch(0.55 0.22 27 / 0.25);
   --shadow-card: 0 1px 3px oklch(0 0 0 / 0.04), 0 4px 12px oklch(0 0 0 / 0.04);
 }
@@ -86,29 +95,50 @@
   --sand: oklch(0.3 0.04 80);
   --nile: oklch(0.65 0.12 200);
 
-  --gradient-hero: linear-gradient(135deg, oklch(0.55 0.22 27) 0%, oklch(0.3 0.12 25) 50%, oklch(0.1 0 0) 100%);
+  --gradient-hero: linear-gradient(
+    135deg,
+    oklch(0.55 0.22 27) 0%,
+    oklch(0.3 0.12 25) 50%,
+    oklch(0.1 0 0) 100%
+  );
   --gradient-radial: radial-gradient(circle at 30% 20%, oklch(0.65 0.22 27 / 0.2), transparent 60%);
   --shadow-elegant: 0 10px 40px -10px oklch(0.65 0.22 27 / 0.4);
   --shadow-card: 0 1px 3px oklch(0 0 0 / 0.4), 0 4px 12px oklch(0 0 0 / 0.3);
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
+  * {
+    border-color: var(--color-border);
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-feature-settings: "ss01", "cv11";
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition:
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
-  html { scroll-behavior: smooth; }
-  [dir="rtl"] body { font-family: "Cairo", "Tajawal", system-ui, sans-serif; }
+  html {
+    scroll-behavior: smooth;
+  }
+  [dir="rtl"] body {
+    font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+  }
 }
 
 @layer utilities {
-  .gradient-hero { background: var(--gradient-hero); }
-  .gradient-radial { background: var(--gradient-radial); }
-  .shadow-elegant { box-shadow: var(--shadow-elegant); }
-  .shadow-card { box-shadow: var(--shadow-card); }
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+  .gradient-radial {
+    background: var(--gradient-radial);
+  }
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
   .bg-grid {
     background-image:
       linear-gradient(to right, oklch(0 0 0 / 0.04) 1px, transparent 1px),

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { ArrowRight, Github, Sparkles } from "lucide-react";
+import { ArrowRight, Github, Sparkles, Mountain, Map, Globe, HandHeart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import { useHub, categorize } from "@/lib/hub";
@@ -29,10 +29,10 @@ function Index() {
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 backdrop-blur px-3 py-1 text-xs font-medium mb-6">
               <Sparkles className="h-3 w-3 text-primary" />
-              <span>Open source · Community driven</span>
+              <span> — Open source · Community driven</span>
             </div>
             <h1 className="font-display text-4xl md:text-6xl font-bold tracking-tight">
-              {t("hero.title")} <span className="inline-block">🇪🇬</span>
+              {t("hero.title")}
             </h1>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
               {t("hero.subtitle")}
@@ -56,9 +56,9 @@ function Index() {
       <section className="container mx-auto px-4 -mt-8">
         <div className="grid grid-cols-3 gap-4 max-w-2xl mx-auto">
           {[
-            { value: apis.length, label: t("stats.apis") },
-            { value: cats.length, label: t("stats.categories") },
-            { value: "100%", label: t("stats.openSource") },
+            { value: apis.length, label: t("stats.apis"), icon: Globe },
+            { value: cats.length, label: t("stats.categories"), icon: Map },
+            { value: "100%", label: t("stats.openSource"), icon: Mountain },
           ].map((s, i) => (
             <motion.div
               key={i}
@@ -68,6 +68,7 @@ function Index() {
               transition={{ delay: i * 0.1 }}
               className="rounded-xl border border-border bg-card shadow-card p-5 text-center"
             >
+              <s.icon className="mx-auto h-6 w-6 text-primary mb-2" />
               <div className="text-2xl md:text-3xl font-bold text-primary">{s.value}</div>
               <div className="text-xs text-muted-foreground mt-1">{s.label}</div>
             </motion.div>
@@ -104,6 +105,7 @@ function Index() {
 
       <section className="container mx-auto px-4 pb-24">
         <div className="rounded-2xl gradient-hero text-primary-foreground p-10 md:p-16 text-center shadow-elegant">
+          <HandHeart className="mx-auto h-12 w-12 mb-4 opacity-90" />
           <h2 className="font-display text-3xl md:text-4xl font-bold">{t("contribute.title")}</h2>
           <p className="mt-4 max-w-xl mx-auto opacity-90">{t("contribute.body")}</p>
           <div className="mt-6">

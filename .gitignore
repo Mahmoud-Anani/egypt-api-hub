@@ -7,6 +7,8 @@
 /.next/
 /out/
 /build
+/dist
+/.wrangler
 
 # npm cache
 /open_source.npm-cache

@@ -14,8 +14,8 @@ export function useHub() {
 
   useEffect(() => {
     fetch("/hub.json")
-      .then(r => r.json())
-      .then(d => setApis(d.apis ?? []))
+      .then((r) => r.json())
+      .then((d) => setApis(d.apis ?? []))
       .finally(() => setLoading(false));
   }, []);
 
@@ -32,5 +32,8 @@ export function categorize(apis: Api[]) {
 }
 
 export function slug(s: string) {
-  return s.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "");
+  return s
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
 }

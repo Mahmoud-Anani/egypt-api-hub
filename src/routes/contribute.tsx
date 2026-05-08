@@ -7,7 +7,10 @@ export const Route = createFileRoute("/contribute")({
   head: () => ({
     meta: [
       { title: "Contribute — Egyptian APIs Hub" },
-      { name: "description", content: "Help grow the Egyptian APIs Hub by contributing on GitHub." },
+      {
+        name: "description",
+        content: "Help grow the Egyptian APIs Hub by contributing on GitHub.",
+      },
       { property: "og:title", content: "Contribute" },
       { property: "og:description", content: "Add your favorite Egyptian APIs to the hub." },
     ],
@@ -22,8 +25,11 @@ function Contribute() {
       <h1 className="font-display text-4xl font-bold">{t("contribute.title")}</h1>
       <p className="mt-6 text-lg text-muted-foreground leading-relaxed">{t("contribute.body")}</p>
 
-      <pre className="mt-8 rounded-lg border border-border bg-muted p-4 text-sm overflow-auto" dir="ltr">
-{`{
+      <pre
+        className="mt-8 rounded-lg border border-border bg-muted p-4 text-sm overflow-auto"
+        dir="ltr"
+      >
+        {`{
   "name": "Your API",
   "category": "Payments",
   "type": "Private",

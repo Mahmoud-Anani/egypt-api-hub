@@ -5,7 +5,10 @@ export const Route = createFileRoute("/docs")({
   head: () => ({
     meta: [
       { title: "Documentation — Egyptian APIs Hub" },
-      { name: "description", content: "Browse Egyptian APIs by category. Payments, telecom, government and more." },
+      {
+        name: "description",
+        content: "Browse Egyptian APIs by category. Payments, telecom, government and more.",
+      },
       { property: "og:title", content: "Docs — Egyptian APIs Hub" },
       { property: "og:description", content: "Browse Egyptian APIs by category." },
     ],
