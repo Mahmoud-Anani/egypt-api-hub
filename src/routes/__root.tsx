@@ -13,7 +13,6 @@ import { I18nProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/lib/theme";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { SearchDialog, useSearchShortcut } from "@/components/search-dialog";
 
 function NotFoundComponent() {
   return (
@@ -107,7 +106,6 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const { open, setOpen } = useSearchShortcut();
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
@@ -119,7 +117,6 @@ function RootComponent() {
             </main>
             <Footer />
           </div>
-          <SearchDialog open={open} onOpenChange={setOpen} />
         </I18nProvider>
       </ThemeProvider>
     </QueryClientProvider>

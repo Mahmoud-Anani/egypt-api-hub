@@ -41,8 +41,6 @@ interface SearchDialogProps {
 }
 
 export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
-  console.log("dilog-> ", open);
-
   const { t, lang } = useI18n();
   const router = useRouter();
   const { apis } = useHub();

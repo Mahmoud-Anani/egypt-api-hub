@@ -116,6 +116,7 @@ export function Navbar() {
           </Sheet>
         </div>
       </div>
+      <SearchDialog open={open} onOpenChange={setOpen} />
     </header>
   );
 }
