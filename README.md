@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Open Source Love](https://badges.frapsoft.com/os/v2/open-source.png?v=103)](https://github.com/elsaidiaa/egypt-api-hub)
+[![Open Source Love](https://badges.frapsoft.com/os/v2/open-source.png?v=103)](https://github.com/Mahmoud-Anani/egypt-api-hub)
 
 **A community-driven directory of Egyptian APIs — helping developers build solutions that simplify daily life for Egyptians and visitors.**
 
@@ -125,7 +125,7 @@ You can also download the JSON file directly by visiting `/hub.json` in your bro
 
 ```bash
 # Clone the repository
-git clone https://github.com/elsaidiaa/egypt-api-hub.git
+git clone https://github.com/Mahmoud-Anani/egypt-api-hub.git
 cd egypt-api-hub
 
 # Install dependencies
@@ -228,9 +228,9 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## 🌐 Connect With Us
 
-- 💻 [GitHub Repository](https://github.com/elsaidiaa/egypt-api-hub)
-- 📢 [Open an Issue](https://github.com/elsaidiaa/egypt-api-hub/issues)
-- 🔧 [Submit a PR](https://github.com/elsaidiaa/egypt-api-hub/pulls)
+- 💻 [GitHub Repository](https://github.com/Mahmoud-Anani/egypt-api-hub)
+- 📢 [Open an Issue](https://github.com/Mahmoud-Anani/egypt-api-hub/issues)
+- 🔧 [Submit a PR](https://github.com/Mahmoud-Anani/egypt-api-hub/pulls)
 
 ---
 
