@@ -14,6 +14,7 @@ import { Route as ContributeRouteImport } from './routes/contribute'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as HubJsonRouteImport } from './routes/hub.json'
 import { Route as DocsApisRouteImport } from './routes/docs.apis'
 import { Route as DocsCategoriesCategoryRouteImport } from './routes/docs.categories.$category'
 
@@ -42,6 +43,11 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DocsRoute,
 } as any)
+const HubJsonRoute = HubJsonRouteImport.update({
+  id: '/hub/json',
+  path: '/hub/json',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsApisRoute = DocsApisRouteImport.update({
   id: '/apis',
   path: '/apis',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/contribute': typeof ContributeRoute
   '/docs': typeof DocsRouteWithChildren
   '/docs/apis': typeof DocsApisRoute
+  '/hub/json': typeof HubJsonRoute
   '/docs/': typeof DocsIndexRoute
   '/docs/categories/$category': typeof DocsCategoriesCategoryRoute
 }
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contribute': typeof ContributeRoute
   '/docs/apis': typeof DocsApisRoute
+  '/hub/json': typeof HubJsonRoute
   '/docs': typeof DocsIndexRoute
   '/docs/categories/$category': typeof DocsCategoriesCategoryRoute
 }
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/contribute': typeof ContributeRoute
   '/docs': typeof DocsRouteWithChildren
   '/docs/apis': typeof DocsApisRoute
+  '/hub/json': typeof HubJsonRoute
   '/docs/': typeof DocsIndexRoute
   '/docs/categories/$category': typeof DocsCategoriesCategoryRoute
 }
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/contribute'
     | '/docs'
     | '/docs/apis'
+    | '/hub/json'
     | '/docs/'
     | '/docs/categories/$category'
   fileRoutesByTo: FileRoutesByTo
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contribute'
     | '/docs/apis'
+    | '/hub/json'
     | '/docs'
     | '/docs/categories/$category'
   id:
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/contribute'
     | '/docs'
     | '/docs/apis'
+    | '/hub/json'
     | '/docs/'
     | '/docs/categories/$category'
   fileRoutesById: FileRoutesById
@@ -114,6 +126,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContributeRoute: typeof ContributeRoute
   DocsRoute: typeof DocsRouteWithChildren
+  HubJsonRoute: typeof HubJsonRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -153,6 +166,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsIndexRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/hub/json': {
+      id: '/hub/json'
+      path: '/hub/json'
+      fullPath: '/hub/json'
+      preLoaderRoute: typeof HubJsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs/apis': {
       id: '/docs/apis'
       path: '/apis'
@@ -189,6 +209,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContributeRoute: ContributeRoute,
   DocsRoute: DocsRouteWithChildren,
+  HubJsonRoute: HubJsonRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
