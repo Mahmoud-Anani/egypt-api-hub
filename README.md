@@ -100,17 +100,17 @@ You can also download the JSON file directly by visiting `/hub.json` in your bro
 
 ## 🛠️ Tech Stack
 
-| Technology             | Purpose               |
-| ---------------------- | --------------------- |
-| **React 19**           | UI library            |
-| **TanStack Start**     | Routing and SSR       |
-| **TanStack Router**    | Type-safe navigation  |
-| **TanStack Query**     | Data fetching         |
-| **Tailwind CSS v4**    | Styling               |
-| **Radix UI**           | Accessible components |
-| **Framer Motion**      | Animations            |
-| **TypeScript**         | Type safety           |
-| **Cloudflare Workers** | Deployment            |
+| Technology              | Purpose               |
+| ----------------------- | --------------------- |
+| **React 19**            | UI library            |
+| **TanStack Start**      | Routing and SSR       |
+| **TanStack Router**     | Type-safe navigation  |
+| **TanStack Query**      | Data fetching         |
+| **Tailwind CSS v4**     | Styling               |
+| **Radix UI**            | Accessible components |
+| **Framer Motion**       | Animations            |
+| **TypeScript**          | Type safety           |
+| **Vercel / Cloudflare** | Deployment            |
 
 ---
 
@@ -146,6 +146,57 @@ npm run build
 # Preview production build
 npm run preview
 ```
+
+---
+
+## 🚢 Deployment
+
+### Deploy to Vercel (Recommended)
+
+1. **Push your code to GitHub**
+
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/egypt-api-hub.git
+   git push -u origin main
+   ```
+
+2. **Connect to Vercel**
+   - Go to [vercel.com](https://vercel.com)
+   - Click "New Project"
+   - Import your GitHub repository
+   - Vercel will auto-detect the settings from `vercel.json`
+
+3. **Configure Domain (Optional)**
+   - In Vercel Dashboard → Settings → Domains
+   - Add your custom domain (e.g., `api-hub.eg`)
+
+That's it! Your app will be live at `https://your-project.vercel.app`
+
+### Deploy to Cloudflare Workers
+
+```bash
+# Install Wrangler CLI
+npm install -g wrangler
+
+# Login to Cloudflare
+wrangler login
+
+# Deploy
+npm run build
+wrangler deploy
+```
+
+### Static Hosting (Netlify, GitHub Pages, etc.)
+
+Since this is a client-side React app with SSR support:
+
+1. Build the project: `npm run build`
+2. The static files are in `dist/client/`
+3. Upload to your preferred hosting provider
 
 ---
 
